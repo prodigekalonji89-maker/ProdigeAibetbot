@@ -238,7 +238,8 @@ if matches:
                 if is_featured(match):
                     st.caption("⭐ Compétition prioritaire")
 
-                def select_fixture(fixture_id):     st.session_state.selected_fixture = fixture_id
+                def select_fixture(fixture_id):
+    st.session_state.selected_fixture = fixture_id
 
 st.button(
     "📊 Voir les statistiques",
