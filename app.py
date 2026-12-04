@@ -251,7 +251,7 @@ st.button(
         st.warning("Aucun match trouvé.")
 
 # STATISTIQUES
-if st.session_state.selected_fixture:
+if st.session_state.selected_fixture is not None:
     st.divider()
     st.subheader("📊 STATISTIQUES DU MATCH")
 
