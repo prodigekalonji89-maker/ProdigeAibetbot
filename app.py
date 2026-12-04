@@ -238,12 +238,15 @@ if matches:
                 if is_featured(match):
                     st.caption("⭐ Compétition prioritaire")
 
-                if st.button(
-                    "📊 Voir les statistiques",
-                    key=f"stats_{fixture_id}"
-                ):
-                    st.session_state.selected_fixture = fixture_id
+                def select_match(fixture_id):
+    st.session_state.selected_fixture = fixture_id
 
+st.button(
+    "📊 Voir les statistiques",
+    key=f"stats_{fixture_id}",
+    on_click=select_match,
+    args=(fixture_id,)
+)
     else:
         st.warning("Aucun match trouvé.")
 
