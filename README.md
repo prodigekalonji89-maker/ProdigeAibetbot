@@ -1,88 +1,31 @@
-import streamlit as st
-import requests
-import pandas as pd
+ProdigeAibetbot ⚽🤖
 
-CONFIGURATION
+Présentation
 
-st.set_page_config(
-page_title="ProdigeAibetbot",
-page_icon="⚽",
-layout="wide"
-)
+ProdigeAibetbot est une application intelligente d'analyse et de pronostics sportifs basée sur l'intelligence artificielle.
 
-st.title("⚽ PRODIGEAIBETBOT")
-st.subheader("Ton assistant intelligent d'analyse football")
+Fonctionnalités
 
-st.info("Analyse les matchs, les statistiques et les probabilités avant de parier.")
+- Analyse des matchs de football.
+- Analyse des statistiques des équipes.
+- Vérification des blessures et suspensions.
+- Analyse des compositions probables.
+- Analyse des confrontations directes.
+- Étude des cotes et marchés de paris.
+- Pronostics avec pourcentages de probabilité.
+- Évaluation des risques de chaque pronostic.
 
-API FOOTBALL
+Technologies
 
-API_KEY = st.secrets.get("API_FOOTBALL_KEY", "")
+- Python
+- API-Football
+- Intelligence artificielle
+- Streamlit
 
-headers = {
-"x-apisports-key": API_KEY
-}
+Objectif
 
-RECHERCHE DES MATCHS
+Fournir des analyses footballistiques détaillées pour aider les utilisateurs à prendre des décisions plus éclairées en matière de paris sportifs.
 
-st.header("📊 Matchs du jour")
+Créateur
 
-if st.button("🔍 Rechercher les matchs"):
-if not API_KEY:
-st.error("Clé API manquante. Configure-la dans les Secrets.")
-else:
-try:
-response = requests.get(
-"https://v3.football.api-sports.io/fixtures",
-headers=headers,
-params={"date": pd.Timestamp.today().strftime("%Y-%m-%d")},
-timeout=20
-)
-
-        data = response.json()
-
-        if data.get("errors"):
-            st.error(f"Erreur API : {data['errors']}")
-        else:
-            matches = data.get("response", [])
-
-            if not matches:
-                st.warning("Aucun match trouvé pour aujourd'hui.")
-            else:
-                for match in matches:
-                    home = match["teams"]["home"]["name"]
-                    away = match["teams"]["away"]["name"]
-                    league = match["league"]["name"]
-                    status = match["fixture"]["status"]["long"]
-
-                    with st.expander(f"{home} VS {away}"):
-                        st.write("🏆 Championnat :", league)
-                        st.write("📌 Statut :", status)
-                        st.write("📅 Date :", match["fixture"]["date"])
-
-    except Exception as e:
-        st.error(f"Erreur de connexion : {e}")
-
-ANALYSE PERSONNALISÉE
-
-st.header("🧠 Analyse d'un match")
-
-home_team = st.text_input("Équipe à domicile")
-away_team = st.text_input("Équipe à l'extérieur")
-
-if st.button("Analyser le match"):
-if home_team and away_team:
-st.write(f"⚽ {home_team} VS {away_team}")
-st.warning(
-"Cette version affiche les matchs. "
-"L'analyse prédictive avancée sera ajoutée dans la prochaine étape."
-)
-else:
-st.warning("Entre les noms des deux équipes.")
-
-st.divider()
-
-st.caption(
-"ProdigeAibetbot © 2026 | "
-"Les probabilités ne garantissent jamais un résultat."
-)
+ProdigeAibetbot
