@@ -299,6 +299,7 @@ if matches:
 # STATISTIQUES
 if st.session_state.selected_fixture is not None:
     st.divider()
+    
     st.subheader("📊 STATISTIQUES DU MATCH")
 
     try:
@@ -315,15 +316,35 @@ if st.session_state.selected_fixture is not None:
             statistics = response.json().get("response", [])
 
             if statistics:
+                statistiques_texte = ""
+                equipes = []
+
                 for team in statistics:
-                    st.markdown(
-                        f'### ⚽ {team["team"]["name"]}'
-                    )
+                    nom_equipe = team["team"]["name"]
+                    equipes.append(nom_equipe)
+
+                    st.markdown(f"### ⚽ {nom_equipe}")
 
                     for stat in team.get("statistics", []):
-                        st.write(
-                            f'{stat["type"]} : {stat["value"]}'
+                        st.write(f'{stat["type"]} : {stat["value"]}')
+                        statistiques_texte += (
+                            f'{nom_equipe} - {stat["type"]} : {stat["value"]}\n'
                         )
+
+                if len(equipes) >= 2:
+                    st.divider()
+
+                    if st.button("🤖 Analyser ce match avec l'IA"):
+                        with st.spinner("Gemini analyse les statistiques du match..."):
+                            analyse = analyser_match_ia(
+                                equipes[0],
+                                equipes[1],
+                                statistiques_texte
+                            )
+
+                        st.subheader("🧠 ANALYSE DE PRODIGE AI")
+                        st.write(analyse)
+
             else:
                 st.info(
                     "Les statistiques ne sont pas encore disponibles."
@@ -333,6 +354,7 @@ if st.session_state.selected_fixture is not None:
 
     except requests.exceptions.RequestException:
         st.error("Erreur de connexion.")
+        
 
 st.divider()
 
