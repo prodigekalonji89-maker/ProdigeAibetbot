@@ -1,13 +1,20 @@
 
+
 import streamlit as st
 import requests
 import os
 from datetime import date
 from google import genai
+
+GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+client = genai.Client(api_key=GEMINI_API_KEY)
+
 st.set_page_config(
     page_title="ProdigeAibetbot",
     page_icon="⚽",
     layout="wide"
+)
+
 )
 
 API_KEY = st.secrets.get(
