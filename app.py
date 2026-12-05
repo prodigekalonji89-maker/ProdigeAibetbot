@@ -15,8 +15,6 @@ st.set_page_config(
     layout="wide"
 )
 
-)
-
 def analyser_match_ia(equipe_domicile, equipe_exterieure, statistiques):
     try:
         prompt = f"""
