@@ -216,7 +216,7 @@ if st.button("🔍 ANALYSER LES MATCHS", type="primary"):
 params = {
     "date": selected_date.strftime("%Y-%m-%d")
     }
-    with st.spinner("Analyse des rencontres..."):
+with st.spinner("Analyse des rencontres..."):
         try:
             response = requests.get(
                 f"{API_URL}/fixtures",
