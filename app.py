@@ -17,6 +17,43 @@ st.set_page_config(
 
 )
 
+def analyser_match_ia(equipe_domicile, equipe_exterieure, statistiques):
+    try:
+        prompt = f"""
+        Tu es un expert en analyse statistique du football.
+
+        Analyse ce match :
+        Équipe à domicile : {equipe_domicile}
+        Équipe extérieure : {equipe_exterieure}
+
+        Statistiques disponibles :
+        {statistiques}
+
+        Réponds exclusivement en français.
+
+        Présente :
+        1. Analyse des deux équipes.
+        2. Forces et faiblesses.
+        3. Pronostic 1X2.
+        4. Probabilités estimées en pourcentage.
+        5. Over/Under 1.5, 2.5 et 3.5 buts.
+        6. Les deux équipes marquent (BTTS).
+        7. Niveau de confiance et justification.
+
+        Précise que les probabilités sont des estimations,
+        et non des garanties.
+        """
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+
+        return response.text
+
+    except Exception as e:
+        return f"Erreur lors de l'analyse IA : {e}"
+        
 API_KEY = st.secrets.get(
     "API_FOOTBALL_KEY",
     os.getenv("API_FOOTBALL_KEY", "")
