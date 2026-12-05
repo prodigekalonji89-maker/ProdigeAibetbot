@@ -213,7 +213,9 @@ if st.button("🔍 ANALYSER LES MATCHS", type="primary"):
 
     if league_id:
         params["league"] = league_id
-
+params = {
+    "date": selected_date.strftime("%Y-%m-%d")
+    }
     with st.spinner("Analyse des rencontres..."):
         try:
             response = requests.get(
