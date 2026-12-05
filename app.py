@@ -203,8 +203,10 @@ match_mode = st.radio(
     horizontal=True
 )
 
+
 # RECHERCHE DES MATCHS
 if st.button("🔍 ANALYSER LES MATCHS", type="primary"):
+
     params = {
         "date": selected_date.strftime("%Y-%m-%d")
     }
@@ -213,10 +215,8 @@ if st.button("🔍 ANALYSER LES MATCHS", type="primary"):
 
     if league_id:
         params["league"] = league_id
-params = {
-    "date": selected_date.strftime("%Y-%m-%d")
-    }
-with st.spinner("Analyse des rencontres..."):
+
+    with st.spinner("Analyse des rencontres..."):
         try:
             response = requests.get(
                 f"{API_URL}/fixtures",
@@ -235,8 +235,9 @@ with st.spinner("Analyse des rencontres..."):
                 st.error("Erreur API.")
                 st.write(response.text)
 
-        except requests.exceptions.RequestException:
-            st.error("Connexion impossible.")
+        except requests.exceptions.RequestException as e:
+            st.error(f"Erreur de connexion : {e}")
+    
 
 # DÉTECTION DES GRANDES AFFICHES
 def is_featured(match):
