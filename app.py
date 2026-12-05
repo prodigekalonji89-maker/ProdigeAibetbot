@@ -3,7 +3,7 @@ import streamlit as st
 import requests
 import os
 from datetime import date
-
+from google import genai
 st.set_page_config(
     page_title="ProdigeAibetbot",
     page_icon="⚽",
