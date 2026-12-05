@@ -4,10 +4,7 @@ import streamlit as st
 import requests
 import os
 from datetime import date
-from google import genai
 
-GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
-client = genai.Client(api_key=GEMINI_API_KEY)
 
 st.set_page_config(
     page_title="ProdigeAibetbot",
@@ -15,8 +12,16 @@ st.set_page_config(
     layout="wide"
 )
 
+
 def analyser_match_ia(equipe_domicile, equipe_exterieure, statistiques):
     try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/"
+            "models/gemini-2.5-flash:generateContent"
+        )
+
         prompt = f"""
         Tu es un expert en analyse statistique du football.
 
@@ -24,7 +29,7 @@ def analyser_match_ia(equipe_domicile, equipe_exterieure, statistiques):
         Équipe à domicile : {equipe_domicile}
         Équipe extérieure : {equipe_exterieure}
 
-        Statistiques disponibles :
+        Statistiques :
         {statistiques}
 
         Réponds exclusivement en français.
@@ -39,18 +44,33 @@ def analyser_match_ia(equipe_domicile, equipe_exterieure, statistiques):
         7. Niveau de confiance et justification.
 
         Précise que les probabilités sont des estimations,
-        et non des garanties.
+        jamais des garanties.
         """
 
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
+        response = requests.post(
+            url,
+            params={"key": api_key},
+            json={
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt}
+                        ]
+                    }
+                ]
+            },
+            timeout=60
         )
 
-        return response.text
+        if response.status_code == 200:
+            data = response.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+
+        return f"Erreur Gemini ({response.status_code}) : {response.text}"
 
     except Exception as e:
         return f"Erreur lors de l'analyse IA : {e}"
+        
         
 API_KEY = st.secrets.get(
     "API_FOOTBALL_KEY",
